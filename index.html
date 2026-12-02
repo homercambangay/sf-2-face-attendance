@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon192.png"><title>School Form 2 (SF2) Daily Attendance Report of Learners</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body,input,select,button,textarea{font-family:"Bookman Old Style","Bookman","URW Bookman","Bookman URW",Georgia,serif;font-size:10pt;color:#111}
+body{background:#cfd6e0;padding-bottom:30px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.bar{position:sticky;top:0;z-index:20;background:#16304f;padding:8px 16px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.3);margin-bottom:14px}
+.bar .brand{color:#fff;font-weight:bold;margin-right:auto;letter-spacing:.4px}
+.bar button{padding:6px 14px;border:1px solid #9fb3cc;background:#f4f7fb;color:#16304f;cursor:pointer;border-radius:4px}
+.bar button:hover{background:#fff}
+.bar button.pri{background:#e8b024;border-color:#e8b024;font-weight:bold}
+/* toolbar: grouped, colourful, larger text */
+.bar{background:linear-gradient(135deg,#0f2747,#1d4e89 60%,#2a6fb8);padding:10px 16px 12px}
+.bar button{font-size:11.5pt;font-weight:bold;padding:9px 16px;border:0;border-radius:8px;color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.28);line-height:1.15;transition:transform .08s,filter .12s}
+.bar button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.bar button:active{transform:translateY(1px);box-shadow:none}
+.bar .brand{font-size:14pt;letter-spacing:.6px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.bar.main{display:block}
+.bar.main .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:9px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.22)}
+.bar.main .top .brand{margin-right:auto}
+.bar.main .upd{font-size:10pt;color:#dbe9ff;background:rgba(255,255,255,.12);padding:4px 10px;border-radius:12px}
+.bar.main .upd:empty{display:none}
+.bar.main .groups{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:stretch}
+.bar.main .grp{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:5px 9px 8px}
+.bar.main .gl{display:block;font-size:9pt;font-weight:bold;letter-spacing:1.2px;color:#ffe08a;margin:0 0 5px 2px;text-transform:uppercase}
+.bar.main .gb{display:flex;flex-wrap:wrap;gap:7px}
+.bar.main .grp.end{margin-left:auto}
+.bar .b-gold{background:#e8a317;color:#1b2a41}
+.bar .b-green{background:#1f9d55}
+.bar .b-teal{background:#0e8a94}
+.bar .b-blue{background:#2f6fe4}
+.bar .b-purple{background:#7c3aed}
+.bar .b-orange{background:#ea6a1a}
+.bar .b-sky{background:#0b84c6}
+.bar .b-red{background:#d6264a}
+.bar button.pri{background:#e8a317;color:#1b2a41;border:0}
+.bar .b-help{background:#fff;color:#16304f}
+.helpov{position:fixed;inset:0;background:rgba(10,20,40,.62);z-index:100;display:flex;align-items:center;justify-content:center;padding:12px}
+.helpbox{background:#fff;width:100%;max-width:760px;max-height:92vh;border-radius:14px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.helpbox .hh{background:linear-gradient(135deg,#0f2747,#2a6fb8);color:#fff;padding:14px 18px}
+.helpbox .hh h2{margin:0;font-size:16pt}.helpbox .hh p{margin:4px 0 0;font-size:11pt;color:#dbe9ff}
+.helpbox .hb{overflow-y:auto;padding:6px 18px 14px;font-size:12pt;line-height:1.5;color:#1b2a41}
+.helpbox .hs{margin:16px 0 6px;padding:7px 12px;border-radius:8px;color:#fff;font-weight:bold;font-size:12.5pt}
+.helpbox .hs.c1{background:#7c3aed}.helpbox .hs.c2{background:#1f9d55}.helpbox .hs.c3{background:#e8a317;color:#1b2a41}.helpbox .hs.c4{background:#ea6a1a}.helpbox .hs.c5{background:#0b84c6}.helpbox .hs.c6{background:#d6264a}
+.helpbox ol{margin:6px 0 4px;padding-left:26px}.helpbox li{margin:7px 0}
+.helpbox .tip{background:#fff6d6;border-left:5px solid #e8a317;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:11.5pt}
+.helpbox .warn{background:#ffe4ea;border-left:5px solid #d6264a;padding:8px 12px;border-radius:6px;margin:8px 0;font-size:11.5pt}
+.helpbox .hf{padding:10px 18px;border-top:1px solid #dde3ee;display:flex;gap:10px;justify-content:flex-end;background:#f4f7fb}
+.helpbox .hf button{padding:10px 26px;border:0;border-radius:8px;background:#1f9d55;color:#fff;font-weight:bold;font-size:12pt;cursor:pointer}
+@media (max-width:700px){
+ .bar{position:static}
+ .bar.main .grp{flex:1 1 100%}
+ .bar.main .grp.end{margin-left:0}
+ .bar.main .gb button{flex:1 1 auto}
+}
+.sheet{background:#fff;padding:18px 20px;margin:0 auto;max-width:1500px;overflow-x:auto;box-shadow:0 3px 12px rgba(0,0,0,.25)}
+.head{text-align:center;border-bottom:3px double #16304f;padding-bottom:6px;margin-bottom:10px}
+.title{text-align:center;font-weight:bold;margin:0;font-size:14pt;letter-spacing:.3px;color:#16304f}
+.sub{text-align:center;margin:2px 0 0;font-size:8pt;font-style:italic}
+table{border-collapse:collapse}
+td,th{border:1px solid #000;padding:1px 4px;font-weight:normal;vertical-align:middle}
+.c{text-align:center}.b{font-weight:bold}
+input[type=text],input[type=number],input[type=date],select{width:100%;border:0;background:transparent;padding:1px 2px;margin:0;outline:none;border-radius:0}
+input:focus,select:focus{background:#fff6c2}
+.info{width:100%;margin-bottom:8px}
+.info td{padding:3px 6px}
+.info td.l{background:#e6ecf4;font-weight:bold;white-space:nowrap;width:1%}
+.info .v{font-weight:bold;height:22px}
+.mt{width:100%;font-size:9pt}
+.mt td{padding:0 3px}
+.mt input,.mt select{font-size:9pt}
+.mt tr.hd td{background:#e6ecf4;font-weight:bold}
+.mt td.d{width:22px;min-width:22px;padding:0}
+.mt td.d select{text-align:center;text-align-last:center;padding:0;-webkit-appearance:none;-moz-appearance:none;appearance:none;height:15px;line-height:15px;font-weight:bold;font-size:9pt}
+.mt td.d .val{display:block;text-align:center;height:15px;line-height:15px;font-weight:bold}
+.vP{color:#0a6b2b}.vA{color:#b00020}
+td.nc,td.nc select{background:#cfd5dc!important}
+tr.tot td{background:#eef2f7;font-weight:bold;height:17px}
+.mt td.wl{border-left:2px solid #000!important}.mt td.wr{border-right:2px solid #000!important}
+td.et{border-top:2px solid #000!important}td.eb{border-bottom:2px solid #000!important}
+td.el{border-left:2px solid #000!important}td.er{border-right:2px solid #000!important}
+.name input{height:30px}
+.name .val{display:block;padding:0 4px;line-height:1.2}
+.lab{width:18px;text-align:center;font-size:6pt;line-height:1;padding:0!important}
+.rec td{padding:2px 3px}
+.actions{display:flex;gap:10px;justify-content:center;margin:14px 0}
+.actions button{padding:8px 22px;border:1px solid #16304f;background:#16304f;color:#fff;cursor:pointer;border-radius:4px}
+.actions button+button{background:#fff;color:#16304f}
+.rm .ex{display:flex;gap:2px}.rm .ex input{min-width:0;border-bottom:1px solid #aaa;font-size:8pt}
+.rm select{height:16px;padding:0}
+.rm .val{display:block;line-height:1.2}
+.x{border:0;background:none;cursor:pointer;color:#a00;padding:0 3px}
+.addbtn{padding:4px 12px;border:1px dashed #16304f;background:#f7f9fc;color:#16304f;cursor:pointer;border-radius:3px}
+.addbtn:hover{background:#e6ecf4}
+.bottom,.bottom input{font-size:9pt}
+.bottom{display:grid;grid-template-columns:1fr 1fr 1.35fr;border:2px solid #000;border-top:0}
+.bottom>div{padding:4px;border-right:1px solid #000}.bottom>div:last-child{border-right:0}
+.bottom p{margin:0 0 4px;white-space:pre-line}
+.bottom .hdr{background:#e6ecf4;font-weight:bold;padding:2px 6px;margin:-4px -4px 5px;border-bottom:1px solid #000}
+.frac{display:inline-block;text-align:center;vertical-align:middle;margin:0 4px}
+.frac span{display:block;padding:0 3px}.frac span:first-child{border-bottom:1px solid #000}
+.sumt{width:100%}.sumt td{height:18px}
+.sumt tr.hd td{background:#e6ecf4;font-weight:bold}
+.sumt input{text-align:center;font-weight:bold}.sumt .val{font-weight:bold;display:block;text-align:center}
+.sumt td.c{font-weight:bold}
+.sig{text-align:center;margin-top:12px}
+.sig input,.sig .val{text-align:center;font-weight:bold;border-bottom:1px solid #000;display:block;margin-top:14px}
+.sig .val{padding:14px 0 1px;margin-top:0}
+.repnote{text-align:right;font-size:8pt;font-style:italic;margin-top:4px}
+#report{display:none}
+body.rep #form,body.rep .bar.main{display:none}
+body.rep #report{display:block}
+/* landing page */
+#landing{display:none;position:fixed;inset:0;z-index:50;overflow:auto;padding:26px 12px;background:linear-gradient(135deg,#0ea5a4 0%,#3b82f6 45%,#8b5cf6 100%)}
+#landing.show{display:block}
+#landing::before,#landing::after{content:"";position:fixed;border-radius:50%;pointer-events:none}
+#landing::before{width:420px;height:420px;left:-120px;top:-100px;background:rgba(253,224,71,.28)}
+#landing::after{width:520px;height:520px;right:-160px;bottom:-180px;background:rgba(244,114,182,.30)}
+.lwrap{position:relative;z-index:1;max-width:660px;margin:0 auto;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(30,20,90,.45)}
+.lhead{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;color:#fff;padding:26px 26px 22px;background:linear-gradient(120deg,#f59e0b 0%,#ef4444 55%,#ec4899 100%)}
+.lhead .ic{width:68px;height:68px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center}
+.lhead h1{margin:0;font-size:14pt;letter-spacing:.4px;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.lhead p{margin:0;font-style:italic;opacity:.95}
+.lbody{padding:20px 28px 26px;background:linear-gradient(#fff,#f7f9ff)}
+.lbody h2{display:flex;align-items:center;gap:9px;font-size:10pt;text-transform:uppercase;letter-spacing:1px;margin:20px 0 6px;padding-bottom:4px;border-bottom:2px solid #e5e9f5}
+.lbody h2:first-child{margin-top:0}
+.lbody h2 i{font-style:normal;width:24px;height:24px;border-radius:50%;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:9pt}
+.s1{color:#2563eb}.s1 i{background:#3b82f6}.s2{color:#059669}.s2 i{background:#10b981}.s3{color:#d97706}.s3 i{background:#f59e0b}.s4{color:#db2777}.s4 i{background:#ec4899}.s5{color:#7c3aed}.s5 i{background:#8b5cf6}
+.lbody label{display:block;font-weight:bold;color:#334155;margin:8px 0 3px}
+#landing input,#landing select{width:100%;border:1.5px solid #cbd5e1;background:#fff;border-radius:8px;padding:9px 11px}
+#landing input:focus,#landing select:focus{outline:0;border-color:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.18)}
+#landing .err{border-color:#e11d48;background:#fff1f2}
+.two{display:flex;gap:12px}.two>div{flex:1}
+.go{margin-top:22px;width:100%;padding:12px;border:0;border-radius:10px;background:linear-gradient(90deg,#10b981,#3b82f6);color:#fff;cursor:pointer;font-weight:bold;letter-spacing:.5px;box-shadow:0 6px 16px rgba(59,130,246,.4)}
+.go:hover{filter:brightness(1.07)}
+.note{text-align:center;font-size:8pt;font-style:italic;color:#64748b;margin:10px 0 0}
+.perr{color:#e11d48;font-weight:bold;margin:6px 0 0;min-height:1em}
+.lnk{background:none;border:0;color:#7c3aed;cursor:pointer;text-decoration:underline;padding:0;margin-top:6px}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:100;display:flex;align-items:center;justify-content:center;padding:12px}
+.mbox{background:#fff;border-radius:14px;padding:20px 22px;width:340px;max-width:100%;box-shadow:0 12px 40px rgba(0,0,0,.4)}
+.mbox h3{margin:0 0 6px;color:#7c3aed;font-size:11pt}
+.mbox label{display:block;font-weight:bold;margin:8px 0 3px}
+.mbox input{width:100%;border:1.5px solid #cbd5e1;border-radius:8px;padding:8px 10px}
+.mbox .mb{display:flex;gap:8px;margin-top:14px}
+.mbox button{flex:1;padding:8px;border-radius:8px;border:1px solid #7c3aed;background:#fff;color:#7c3aed;cursor:pointer}
+.mbox button.ok{background:#7c3aed;color:#fff}
+.merr{color:#e11d48;font-weight:bold;margin:8px 0 0;min-height:1em}
+/* print: A4 landscape, as many pages as needed */
+@page{size:A4 landscape;margin:5mm}
+@media print{
+ body{background:#fff;padding:0}
+ .noprint,.bar,#landing,.addrow,.actions{display:none!important}
+ .sheet{box-shadow:none;padding:0;margin:0 auto;max-width:none;overflow:visible;width:1070px}
+ input:focus,select:focus{background:transparent}
+ select{-webkit-appearance:none;-moz-appearance:none;appearance:none}
+ thead{display:table-header-group}
+ tbody.pp,tr.tot,.rec tr,.bottom,.head,.info{break-inside:avoid;page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="bar main noprint">
+ <div class="top"><span class="brand">&#128203; SF2 &middot; Daily Attendance Report</span><span class="upd" id="updInfo"></span><button class="b-help" onclick="openHelp()">&#10067; How to Use</button></div>
+ <div class="groups">
+  <div class="grp"><span class="gl">Report</span><div class="gb">
+   <button class="b-gold" onclick="genReport()">&#128196; Generate Report</button>
+   <button class="b-blue" onclick="window.print()">&#128424; Print Form</button>
+  </div></div>
+  <div class="grp"><span class="gl">Monthly Record</span><div class="gb">
+   <button class="b-green" onclick="saveMonth()">&#128190; Update (Save Month)</button>
+   <button class="b-teal" onclick="showRecord()">&#128202; School Year Record</button>
+  </div></div>
+  <div class="grp"><span class="gl">Setup</span><div class="gb">
+   <button class="b-purple" onclick="openLanding()">&#9881; Edit School Details</button>
+  </div></div>
+  <div class="grp"><span class="gl">Phone &harr; Laptop Backup</span><div class="gb">
+   <button class="b-orange" onclick="exportData()">&#11015; Save Backup File</button>
+   <button class="b-sky" onclick="$('impFile').click()">&#11014; Load Backup File</button>
+   <input type="file" id="impFile" accept=".json,application/json" style="display:none" onchange="importData(this)">
+  </div></div>
+  <div class="grp end"><span class="gl">Caution</span><div class="gb">
+   <button class="b-red" onclick="resetAll()">&#128465; Clear All Data</button>
+  </div></div>
+ </div>
+</div>
+<div class="bar noprint" id="repbar" style="display:none">
+ <span class="brand" id="repTitle">Report preview</span>
+ <button class="b-blue" onclick="window.print()">&#128424; Print</button>
+ <button class="b-purple" onclick="closeReport()">&larr; Back to Form</button>
+</div>
+
+<div id="form" class="sheet">
+ <div class="head"><p class="title">School Form 2 (SF2) Daily Attendance Report of Learners</p>
+ <p class="sub">(This replaces Form 1, Form 2 &amp; STS Form 4 - Absenteeism and Dropout Profile)</p></div>
+ <table class="info">
+  <tr>
+   <td class="l">School ID</td><td class="v" style="width:11%"><span data-v="sid"></span></td>
+   <td class="l">School Year</td><td class="v" style="width:13%"><span data-v="sy"></span></td>
+   <td class="l">Report for the Month of</td><td class="v" style="width:26%"><span data-v="month"></span></td>
+  </tr>
+  <tr>
+   <td class="l">Name of School</td><td class="v" colspan="3"><span data-v="school"></span></td>
+   <td class="l">Grade Level / Section</td><td class="v"><span data-v="gs"></span></td>
+  </tr>
+ </table>
+ <table id="main" class="mt"></table>
+ <div class="bottom">
+  <div>
+   <p class="hdr">GUIDELINES:</p>
+   <p>1. The attendance shall be accomplished daily. Refer to the codes for checking learners' attendance.
+2. Dates shall be written in the columns after Learner's Name.
+3. To compute the following:</p>
+   <p>a. Percentage of Enrolment = <span class="frac"><span>Registered Learners as of end of the month</span><span>Enrolment as of 1st Friday of the school year</span></span> x 100</p>
+   <p>b. Average Daily Attendance = <span class="frac"><span>Total Daily Attendance</span><span>Number of School Days in reporting month</span></span></p>
+   <p>c. Percentage of Attendance for the month = <span class="frac"><span>Average daily attendance</span><span>Registered Learners as of end of the month</span></span> x 100</p>
+   <p>4. Every end of the month, the class adviser will submit this form to the office of the principal for recording of summary table into School Form 4. Once signed by the principal, this form should be returned to the adviser.
+5. The adviser will provide necessary interventions including but not limited to home visitation to learner/s who were absent for 5 consecutive days and/or those at risk of dropping out.
+6. Attendance performance of learners will be reflected in Form 137 and Form 138 every grading period.</p>
+   <p>*Beginning of School Year cut-off report is every 1st Friday of the School Year</p>
+  </div>
+  <div>
+   <p class="hdr">1. CODES FOR CHECKING ATTENDANCE</p>
+   <p>(blank) - Present; (✗) - Absent. Face Scan marks absent learners automatically. Each pupil has two rows: AM and PM (each half-day counts 0.5). Mark ✗ only when the learner is absent.</p>
+   <p class="hdr" style="margin-top:6px">2. REASONS/CAUSES FOR NLS</p>
+   <div id="legend"></div>
+   <p style="margin-top:6px">Remarks status: Transferred Out, Transferred In, Late Enrollment (with date and name of school where applicable).</p>
+   <p style="margin-top:6px">Generated thru LIS</p>
+  </div>
+  <div>
+   <table style="width:100%;margin-bottom:4px;background:#e6ecf4"><tr>
+    <td class="b" style="width:25%">Month : <span id="fm"></span></td>
+    <td class="b" style="width:40%">No. of Days of Classes: <span id="dc"></span></td>
+    <td class="b c">Summary</td></tr></table>
+   <table id="sum" class="sumt">
+    <tr class="b c hd"><td style="width:62%"></td><td>M</td><td>F</td><td>TOTAL</td></tr>
+    <tr><td>* Enrolment as of (1st Friday of June)</td><td><input type="number" min="0" data-m="enM"></td><td><input type="number" min="0" data-m="enF"></td><td class="c" id="s_en"></td></tr>
+    <tr><td>Registered Learners as of end of previous month <i>(optional; blank for first month)</i></td><td><input type="number" min="0" data-m="pvM"></td><td><input type="number" min="0" data-m="pvF"></td><td class="c" id="s_pv"></td></tr>
+    <tr><td>Late enrolment <i>during the month</i> (beyond cut-off)</td><td class="c" id="s_leM"></td><td class="c" id="s_leF"></td><td class="c" id="s_le"></td></tr>
+    <tr><td>Registered Learners as of end of month</td><td class="c" id="s_rgM"></td><td class="c" id="s_rgF"></td><td class="c" id="s_rg"></td></tr>
+    <tr><td>Percentage of Enrolment as of end of month</td><td class="c" id="s_pcM"></td><td class="c" id="s_pcF"></td><td class="c" id="s_pc"></td></tr>
+    <tr><td>Average Daily Attendance</td><td class="c" id="s_adM"></td><td class="c" id="s_adF"></td><td class="c" id="s_ad"></td></tr>
+    <tr><td>Percentage of Attendance for the month</td><td class="c" id="s_paM"></td><td class="c" id="s_paF"></td><td class="c" id="s_pa"></td></tr>
+    <tr><td>Number of students absent for 5 consecutive days</td><td class="c" id="s_c5M"></td><td class="c" id="s_c5F"></td><td class="c" id="s_c5"></td></tr>
+    <tr><td>Dropped out</td><td class="c" id="s_doM"></td><td class="c" id="s_doF"></td><td class="c" id="s_do"></td></tr>
+    <tr><td>Transferred out</td><td class="c" id="s_toM"></td><td class="c" id="s_toF"></td><td class="c" id="s_to"></td></tr>
+    <tr><td>Transferred in</td><td class="c" id="s_tiM"></td><td class="c" id="s_tiF"></td><td class="c" id="s_ti"></td></tr>
+   </table>
+   <div class="sig">I certify that this is a true and correct report.
+    <input type="text" data-m="teacher" placeholder="Name of Adviser" style="margin-top:14px">
+    <div>(Signature of Adviser over Printed Name)</div></div>
+   <div class="sig" style="margin-top:10px">Attested by:
+    <input type="text" data-m="principal" placeholder="Name of School Head" style="margin-top:14px">
+    <div>(Signature of School Head over Printed Name)</div></div>
+  </div>
+ </div>
+</div>
+<div id="report"></div>
+<div id="landing" class="noprint"><div class="lwrap">
+ <div class="lhead">
+  <div class="ic"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M8.5 15l2.5 2.5 4.5-5"/></svg></div>
+  <h1>School Form 2 (SF2)</h1><p>Daily Attendance Report of Learners</p>
+ </div>
+ <div class="lbody">
+  <h2 class="s1"><i>1</i>School Information</h2>
+  <label>School ID</label><input type="text" data-m="sid" inputmode="numeric" placeholder="e.g. 126581">
+  <label>Name of School</label><input type="text" data-m="school" placeholder="Name of school">
+  <h2 class="s2"><i>2</i>Reporting Period</h2>
+  <label>School Year</label><select data-m="sy"></select>
+  <label>Report for the Month of</label>
+  <div class="two"><div><select id="lM"></select></div><div><select id="lY"></select></div></div>
+  <h2 class="s3"><i>3</i>Class Information</h2>
+  <div class="two"><div><label>Grade Level</label><select data-m="grade"></select></div>
+  <div><label>Section</label><input type="text" data-m="section" placeholder="Section"></div></div>
+  <h2 class="s4"><i>4</i>Signatories</h2>
+  <label>Name of Teacher (Adviser)</label><input type="text" data-m="teacher" placeholder="Full name">
+  <label>Name of School Head (Principal)</label><input type="text" data-m="principal" placeholder="Full name">
+  <h2 class="s5"><i>5</i>Teacher PIN</h2>
+  <div id="pinCreate"><label>Create a PIN (4 to 6 digits)</label><input type="password" id="pinNew" inputmode="numeric" maxlength="6" autocomplete="new-password">
+   <label>Confirm PIN</label><input type="password" id="pinConf" inputmode="numeric" maxlength="6" autocomplete="new-password">
+   <p class="note" style="text-align:left">Remember this PIN. It is needed every time the file is opened and to clear saved data.</p></div>
+  <div id="pinEnter"><label>Enter your PIN</label><input type="password" id="pinEnterIn" inputmode="numeric" maxlength="6" autocomplete="current-password"></div>
+  <p class="perr" id="perr"></p>
+  <button class="lnk" id="chg" onclick="changePin()">Change PIN</button>
+  <button class="go" onclick="continueLanding()">Continue to Form &rarr;</button>
+  <p class="note">Your entries are saved automatically on this computer and are filled into the form for you.</p>
+ </div>
+</div></div>
+<script>
+var MONTHS=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+var DL=['M','T','W','TH','F'];
+var LEG=[['a','Domestic-Related Factors',['Had to take care of siblings','Early marriage/pregnancy',"Parents' attitude toward schooling",'Family problems']],
+['b','Individual-Related Factors',['Illness','Overage','Death','Drug Abuse','Poor academic performance','Lack of interest/Distractions','Hunger/Malnutrition']],
+['c','School-Related Factors',['Teacher Factor','Physical condition of classroom','Peer influence']],
+['d','Geographic/Environmental',['Distance between home and school','Armed conflict (incl. Tribal wars & clanfeuds)','Calamities/Disasters']],
+['e','Financial-Related',['Child labor, work']],
+['f','Others (Specify)',[]]];
+var STAT={TO:'Transferred Out',TI:'Transferred In',LE:'Late Enrollment'};
+var REASON={};
+LEG.forEach(function(g){ if(!g[2].length)REASON[g[0]]='f. Others (Specify)'; g[2].forEach(function(t,i){REASON[g[0]+'.'+(i+1)]=g[0]+'.'+(i+1)+' '+t;});});
+var KEY='sf2_v1', S;
+var now=new Date();
+function fresh(){var s={m:{},p:[],att:{},nc:{},nid:1,y:now.getFullYear(),mo:now.getMonth()};
+ s.p.push(np('M'));s.p.push(np('F'));return s;}
+function np(sx){return {id:S?S.nid++:(np.c=(np.c||0)+1),sx:sx,name:'',rm:'',dt:'',tx:''};}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY));}catch(e){S=null;}
+ if(!S||!S.p){S=null;var t=fresh();S=t;var mx=0;S.p.forEach(function(p,i){p.id=i+1;});S.nid=S.p.length+1;}}
+function syList(){var n=new Date(),y=n.getMonth()>=5?n.getFullYear():n.getFullYear()-1,st=2026+Math.floor(Math.max(0,y-2026)/10)*10,o=[];
+ for(var i=0;i<10;i++)o.push((st+i)+' - '+(st+i+1));return o;}
+function fixRec(){if(!S.rec)S.rec={};
+ ['M','F'].forEach(function(sx){var keep=false;
+  S.p=S.p.filter(function(p){if(p.sx!==sx)return true;if(p.name.trim()||p.rm)return true;if(!keep){keep=true;return true;}return false;});
+  if(!S.p.some(function(p){return p.sx===sx;}))S.p.push(np(sx));});}
+function save(keep){try{if(!keep)S.upd=Date.now();localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}if(typeof showUpd==='function')showUpd();}
+function pad(n){return n<10?'0'+n:''+n}
+function E(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function ym(){return S.y+'-'+pad(S.mo+1);}
+function cols(){var n=new Date(S.y,S.mo+1,0).getDate(),dw=new Date(S.y,S.mo,1).getDay(),m0=dw===0?2:(dw===6?3:2-dw),out=[];
+ for(var st=m0;st<=n;st+=7)for(var w=0;w<5;w++){var d=st+w;out.push({d:(d>=1&&d<=n)?d:0,w:w});}return out;}
+function days(){return cols().filter(function(x){return x.d;});}
+function wk(x){return (x.w===0?' wl':'')+(x.w===4?' wr':'')+(x.d?'':' nc');}
+function isNC(d){return !!(S.nc[ym()]||{})[d];}
+function getA(pid,d,ap){return S.att[ym()+'|'+pid+'|'+d+'|'+ap]==='A'?'A':'';}
+function active(p,d){if(!p.dt)return true;var ds=ym()+'-'+pad(d);
+ if(p.rm==='TO'||p.rm.slice(0,3)==='DO:')return ds<p.dt;
+ if(p.rm==='TI'||p.rm==='LE')return ds>=p.dt;return true;}
+
+function remOptions(v){
+ var h='<option value=""></option>';
+ for(var k in STAT)h+='<option value="'+k+'"'+(v===k?' selected':'')+'>'+STAT[k]+'</option>';
+ LEG.forEach(function(g){
+  h+='<optgroup label="Dropped Out &ndash; '+g[0]+'. '+E(g[1])+'">';
+  if(!g[2].length)h+='<option value="DO:f"'+(v==='DO:f'?' selected':'')+'>Dropped Out - f. Others (Specify)</option>';
+  g[2].forEach(function(t,i){var c=g[0]+'.'+(i+1);h+='<option value="DO:'+c+'"'+(v==='DO:'+c?' selected':'')+'>Dropped Out - '+c+' '+E(t)+'</option>';});
+  h+='</optgroup>';});
+ return h;}
+function legendHtml(){return LEG.map(function(g){return '<p><b>'+g[0]+'. '+g[1]+'</b>'+(g[2].length?'<br>'+g[2].map(function(t,i){return g[0]+'.'+(i+1)+'. '+E(t);}).join('<br>'):'')+'</p>';}).join('');}
+
+function rowsFor(sx,C){
+ var h='';
+ S.p.filter(function(p){return p.sx===sx;}).forEach(function(p){
+  h+='<tbody class="pp">';
+  [['am','AM'],['pm','PM']].forEach(function(a,i){
+   h+='<tr data-b="'+sx+'">';
+   if(!i){
+    h+='<td class="c" rowspan="2" id="no'+p.id+'"></td>';
+    h+='<td class="name" rowspan="2"><div style="display:flex;align-items:center"><input type="text" data-p="'+p.id+'" data-k="name" value="'+E(p.name)+'" placeholder="Last Name, First Name, Middle Name"><button class="x noprint" title="Remove pupil" onclick="rmPupil('+p.id+')">&times;</button></div></td>';}
+   h+='<td class="lab">'+a[1]+'</td>';
+   C.forEach(function(x){
+    if(!x.d){h+='<td class="d c'+wk(x)+'"></td>';return;}
+    var v=getA(p.id,x.d,a[0]),nc=isNC(x.d)||!active(p,x.d);
+    h+='<td class="d c'+wk(x)+(nc?' nc':'')+'"><select class="v'+(nc?'':v)+'" data-a="'+p.id+'|'+x.d+'|'+a[0]+'"'+(nc?' disabled':'')+'><option value=""></option><option value="A"'+(v==='A'&&!nc?' selected':'')+'>&#10007;</option></select></td>';});
+   if(!i)h+='<td class="c b" rowspan="2" id="ab'+p.id+'"></td><td class="c b" rowspan="2" id="pr'+p.id+'"></td>';
+   if(!i){var st=STAT[p.rm]||p.rm.slice(0,3)==='DO:';
+    h+='<td class="rm" rowspan="2"><select data-p="'+p.id+'" data-k="rm">'+remOptions(p.rm)+'</select>'+(st?'<div class="ex"><input type="date" data-p="'+p.id+'" data-k="dt" value="'+E(p.dt)+'" title="Date" style="width:105px">'+((p.rm==='TO'||p.rm==='TI'||p.rm==='DO:f')?'<input type="text" data-p="'+p.id+'" data-k="tx" value="'+E(p.tx)+'" placeholder="'+(p.rm==='DO:f'?'Specify':'Name of school')+'">':'')+'</div>':'')+'</td>';}
+   h+='</tr>';});
+  h+='</tbody>';
+ });
+ h+='<tr class="addrow noprint" data-b="'+sx+'"><td colspan="40" style="text-align:left"><button class="addbtn" onclick="addP(\''+sx+'\')">+ Add '+(sx==='M'?'male':'female')+' learner</button></td></tr>';
+ h+='<tr class="b tot" data-b="'+sx+'"><td class="c" id="cnt'+sx+'"></td><td colspan="2" class="c">'+(sx==='M'?'&lt;=== MALE | TOTAL Per Day ===&gt;':'&lt;=== FEMALE | TOTAL Per Day ===&gt;')+'</td>'+C.map(function(x){return '<td class="c'+wk(x)+'"'+(x.d?' id="t'+sx+x.d+'"':'')+'></td>';}).join('')+'<td class="c" id="t'+sx+'ab"></td><td class="c" id="t'+sx+'pr"></td><td></td></tr>';
+ return h;}
+
+function edges(){
+ ['M','F'].forEach(function(sx){
+  var rows=[].slice.call(document.querySelectorAll('tr[data-b="'+sx+'"]')),real=rows.filter(function(r){return !r.classList.contains('addrow');});
+  if(!real.length)return;
+  [].forEach.call(real[0].children,function(td){td.classList.add('et');});
+  [].forEach.call(real[real.length-1].children,function(td){td.classList.add('eb');});
+  rows.forEach(function(r){var t=r.children;
+   if(r.classList.contains('addrow')){t[0].classList.add('el','er');return;}
+   var f=t[0];if(f.id&&(f.id.indexOf('no')===0||f.id.indexOf('cnt')===0))f.classList.add('el');
+   var l=t[t.length-1];if(l.classList.contains('rm')||r.classList.contains('tot'))l.classList.add('er');});});}
+
+function render(){
+ var C=cols(),t=document.getElementById('main'),n=C.length;
+ var h='<thead><tr class="b c hd"><td rowspan="4" style="width:26px">No.</td><td rowspan="4" style="min-width:190px">NAME<br>(Last Name, First Name, Middle Name)</td><td rowspan="4"></td><td colspan="'+n+'">(1st row for date)</td><td colspan="2">Total for the Month</td><td rowspan="4" style="min-width:190px">REMARKS (If DROPPED OUT, state reason, please refer to legend number 2. If TRANSFERRED IN/OUT, write the name of School.)</td></tr>';
+ h+='<tr class="c hd">'+C.map(function(x){return '<td class="'+wk(x).trim()+(x.d&&isNC(x.d)?' nc':'')+'">'+(x.d||'')+'</td>';}).join('')+'<td class="b" rowspan="3" style="width:50px">ABSENT</td><td class="b" rowspan="3" style="width:56px">PRESENT</td></tr>';
+ h+='<tr class="c hd">'+C.map(function(x){return '<td class="'+wk(x).trim()+(x.d&&isNC(x.d)?' nc':'')+'">'+(x.d?DL[x.w]:'')+'</td>';}).join('')+'</tr>';
+ h+='<tr class="c hd noprint">'+C.map(function(x){return x.d?'<td class="'+wk(x).trim()+'" title="Tick if NO CLASS (holiday/suspension)"><input type="checkbox" data-nc="'+x.d+'"'+(isNC(x.d)?' checked':'')+'></td>':'<td class="'+wk(x).trim()+'"></td>';}).join('')+'</tr>';
+ h+='</thead>'+rowsFor('M',C)+rowsFor('F',C);
+ h+='<tr class="b tot"><td class="c" id="cntC"></td><td colspan="2" class="c">Combined TOTAL Per Day</td>'+C.map(function(x){return '<td class="c'+wk(x)+'"'+(x.d?' id="tC'+x.d+'"':'')+'></td>';}).join('')+'<td class="c" id="tCab"></td><td class="c" id="tCpr"></td><td></td></tr>';
+ t.innerHTML=h;edges();calc();}
+
+function num(v){var x=parseFloat(v);return isNaN(x)?0:x;}
+function f1(n){return Math.round(n*10)/10;}
+function f2(n){return (Math.round(n*100)/100).toFixed(2);}
+function stats(){
+ var D=days().filter(function(x){return !isNC(x.d);}),k=ym(),R={};
+ ['M','F'].forEach(function(sx){R[sx]={LE:0,TO:0,TI:0,DO:0,C5:0,att:0,cnt:0,day:{},ab:0};});
+ var per={};
+ S.p.forEach(function(p){
+  var nm=p.name.trim();if(!nm)return;
+  var r=R[p.sx];r.cnt++;
+  var pr=0,ab=0,run=0,mx=0;
+  D.forEach(function(x){if(!active(p,x.d))return;var a=getA(p.id,x.d,'am'),b=getA(p.id,x.d,'pm'),v=(a==='A'?0:.5)+(b==='A'?0:.5);
+   pr+=v;ab+=(a==='A'?.5:0)+(b==='A'?.5:0);r.day[x.d]=(r.day[x.d]||0)+v;
+   if(a==='A'&&b==='A'){run++;if(run>mx)mx=run;}else run=0;});
+  per[p.id]={pr:pr,ab:ab,c5:mx>=5};
+  r.att+=pr;r.ab+=ab;if(mx>=5)r.C5++;
+  var inm=!p.dt||p.dt.slice(0,7)===k;
+  if(inm){if(p.rm==='LE')r.LE++;else if(p.rm==='TO')r.TO++;else if(p.rm==='TI')r.TI++;else if(p.rm.slice(0,3)==='DO:')r.DO++;}
+ });
+ var nd=D.length,m=S.m,out={nd:nd,per:per,R:R,sx:{}};
+ ['M','F'].forEach(function(sx){var r=R[sx],en=num(m['en'+sx]);
+  var hasPv=(m.pvM!==undefined&&m.pvM!=='')||(m.pvF!==undefined&&m.pvF!=='');
+  var base=hasPv?num(m['pv'+sx]):en,rg=base+r.LE+r.TI-r.TO-r.DO;
+  var ad=nd?r.att/nd:0;
+  out.sx[sx]={en:en,pv:num(m['pv'+sx]),le:r.LE,rg:rg,pc:en?rg/en*100:0,ad:ad,pa:rg?ad/rg*100:0,c5:r.C5,dr:r.DO,to:r.TO,ti:r.TI};});
+ var a=out.sx.M,b=out.sx.F,T={en:a.en+b.en,pv:a.pv+b.pv,le:a.le+b.le,rg:a.rg+b.rg,ad:a.ad+b.ad,c5:a.c5+b.c5,dr:a.dr+b.dr,to:a.to+b.to,ti:a.ti+b.ti};
+ T.pc=T.en?T.rg/T.en*100:0;T.pa=T.rg?T.ad/T.rg*100:0;out.sx.T=T;return out;}
+function $(id){return document.getElementById(id);}
+function setT(id,v){var e=$(id);if(e)e.textContent=v;}
+function syncInfo(){[].forEach.call(document.querySelectorAll('[data-v]'),function(el){var k=el.dataset.v,m=S.m,v;
+  if(k==='month')v=MONTHS[S.mo]+' '+S.y;
+  else if(k==='gs')v=(m.grade||'')+((m.grade&&m.section)?' \u2013 ':'')+(m.section||'');
+  else v=m[k]||'';
+  el.textContent=v;});}
+function calc(){
+ syncInfo();
+ var st=stats(),D=days(),cn={M:0,F:0};
+ S.p.forEach(function(p){var nm=p.name.trim();
+  if(nm)cn[p.sx]++;
+  setT('no'+p.id,nm?cn[p.sx]:'');
+  var q=st.per[p.id];setT('ab'+p.id,q?f1(q.ab):'');setT('pr'+p.id,q?f1(q.pr):'');});
+ ['M','F'].forEach(function(sx){var r=st.R[sx];setT('cnt'+sx,r.cnt);
+  D.forEach(function(x){setT('t'+sx+x.d,isNC(x.d)?'':f1(r.day[x.d]||0));});
+  setT('t'+sx+'ab',f1(r.ab));setT('t'+sx+'pr',f1(r.att));});
+ setT('cntC',st.R.M.cnt+st.R.F.cnt);
+ D.forEach(function(x){setT('tC'+x.d,isNC(x.d)?'':f1((st.R.M.day[x.d]||0)+(st.R.F.day[x.d]||0)));});
+ setT('tCab',f1(st.R.M.ab+st.R.F.ab));setT('tCpr',f1(st.R.M.att+st.R.F.att));
+ setT('fm',MONTHS[S.mo]+' '+S.y);setT('dc',st.nd);
+ var rows={en:0,pv:0,le:0,rg:0,pc:2,ad:2,pa:2,c5:0,do:0,to:0,ti:0};
+ var map={do:'dr'};
+ for(var k in rows){var key=map[k]||k;
+  ['M','F','T'].forEach(function(s){var v=st.sx[s][key];
+   if(key==='pv'&&s!=='T'&&!(S.m.pvM||S.m.pvF))v='';
+   setT('s_'+k+(s==='T'?'':s),v===''?'':(rows[k]===2?f2(v):f1(v)));});}
+ var hasPv=(S.m.pvM||S.m.pvF);if(!hasPv)setT('s_pv','');
+ var hasEn=(S.m.enM||S.m.enF);if(!hasEn)setT('s_en','');}
+function pcName(p){return p.name.trim();}
+
+function addP(sx){if(S.p.length>=100){alert('Limit reached: a class can hold up to 100 learners.');return;}S.p.push(np(sx));save();render();}
+function rmPupil(id){var p=S.p.filter(function(x){return x.id===id;})[0];
+ if(p&&p.name.trim()&&!confirm('Remove '+p.name+' from the list?'))return;
+ S.p=S.p.filter(function(x){return x.id!==id;});save();render();}
+function resetAll(){
+ askPin('Enter your PIN to clear all saved data',['PIN'],function(v){
+  if(!pinOk(v[0]))return 'Incorrect PIN.';
+  setTimeout(function(){if(!confirm('This permanently clears ALL saved learners, attendance and month records on this computer. Continue?'))return;
+   try{localStorage.removeItem(KEY);}catch(e){}location.reload();},50);return '';});}
+document.addEventListener('keydown',function(e){
+ var t=e.target;if(e.key!=='Enter'||t.dataset.k!=='name'||t.dataset.p===undefined)return;
+ var cur=S.p.filter(function(x){return x.id==t.dataset.p;})[0];if(!cur)return;
+ var same=S.p.filter(function(x){return x.sx===cur.sx;}),i=same.indexOf(cur);
+ if(i===same.length-1&&cur.name.trim()&&S.p.length<100){S.p.push(np(cur.sx));save();render();same=S.p.filter(function(x){return x.sx===cur.sx;});}
+ var nx=same[i+1];if(nx){var el=document.querySelector('[data-p="'+nx.id+'"][data-k="name"]');if(el)el.focus();}
+});
+document.addEventListener('input',function(e){var t=e.target;handle(t,false);});
+document.addEventListener('change',function(e){handle(e.target,true);});
+function handle(t,ch){
+ if(t.dataset.m!==undefined){if(t.tagName==='INPUT'&&t.type==='text'){var up=t.value.toUpperCase();if(up!==t.value){var ps=t.selectionStart;t.value=up;try{t.setSelectionRange(ps,ps);}catch(e){}}}
+  var mk=t.dataset.m;S.m[mk]=t.value;t.classList.remove('err');[].forEach.call(document.querySelectorAll('[data-m="'+mk+'"]'),function(el){if(el!==t)el.value=t.value;});save();calc();return;}
+ if(t.dataset.p!==undefined){var p=S.p.filter(function(x){return x.id==t.dataset.p;})[0];if(!p)return;
+  var k=t.dataset.k;
+  if(k==='rm'){if(!ch)return;p.rm=t.value;if(!p.rm){p.dt='';p.tx='';}save();render();return;}
+  p[k]=t.value;save();if(k==='dt'&&ch){render();return;}calc();return;}
+ if(t.dataset.a!==undefined&&ch){var key=ym()+'|'+t.dataset.a;t.className='v'+t.value;if(t.value)S.att[key]=t.value;else delete S.att[key];save();calc();return;}
+ if(t.dataset.nc!==undefined&&ch){var k2=ym();S.nc[k2]=S.nc[k2]||{};if(t.checked)S.nc[k2][t.dataset.nc]=1;else delete S.nc[k2][t.dataset.nc];save();render();}
+}
+function genReport(){
+ calc();
+ var f=$('form'),c=f.cloneNode(true),o=f.querySelectorAll('input,select'),n=c.querySelectorAll('input,select');
+ // learners with no name are left out of the report
+ S.p.forEach(function(p){if(p.name.trim())return;var e=c.querySelector('#no'+p.id);if(!e)return;var tb=e.closest('tbody');if(tb)tb.remove();});
+ for(var i=0;i<o.length;i++){var a=o[i],b=n[i];if(!b||!b.parentNode)continue;
+  if(a.type==='checkbox'){b.remove();continue;}
+  var tx='';
+  if(a.tagName==='SELECT')tx=a.selectedIndex>=0?a.options[a.selectedIndex].text:'';
+  else if(a.type==='date')tx=a.value?a.value.split('-').reverse().join('/'):'';
+  else tx=a.value;
+  var sp=document.createElement('span');sp.className='val '+(a.tagName==='SELECT'&&/^v/.test(a.className)?a.className:'');sp.textContent=tx;
+  if(!tx&&b.closest('.ex')){b.remove();continue;}
+  b.parentNode.replaceChild(sp,b);}
+ [].forEach.call(c.querySelectorAll('.noprint,.addrow'),function(e){e.remove();});
+ c.removeAttribute('id');[].forEach.call(c.querySelectorAll('[id]'),function(e){e.removeAttribute('id');});
+ var note=document.createElement('div');note.className='repnote';note.textContent='Consolidated monthly report generated on '+new Date().toLocaleDateString('en-PH',{year:'numeric',month:'long',day:'numeric'});
+ c.appendChild(note);
+ $('report').innerHTML='';$('report').appendChild(c);
+ showView('Report preview \u2013 review the completed form, then print');}
+var AUTH=false,PK='sf2_pin';
+function hp(str){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<str.length;i++){var ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677);}
+ h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return (4294967296*(2097151&h2)+(h1>>>0)).toString(36);}
+function getPin(){try{return localStorage.getItem(PK);}catch(e){return null;}}
+function setPin(v){try{localStorage.setItem(PK,hp('sf2pin:'+v));}catch(e){}}
+function pinOk(v){return hp('sf2pin:'+v)===getPin();}
+function pinMode(){return !getPin()?'create':(AUTH?'':'enter');}
+function askPin(title,labels,cb){
+ var o=document.createElement('div');o.className='modal noprint';
+ o.innerHTML='<div class="mbox"><h3>'+title+'</h3>'+labels.map(function(l){return '<label>'+l+'</label><input type="password" inputmode="numeric" maxlength="6" autocomplete="off">';}).join('')+'<p class="merr"></p><div class="mb"><button class="cx">Cancel</button><button class="ok">OK</button></div></div>';
+ document.body.appendChild(o);var ins=o.querySelectorAll('input');ins[0].focus();
+ function close(){o.remove();}
+ function go(){var v=[].map.call(ins,function(i){return i.value;}),err=cb(v);if(err)o.querySelector('.merr').textContent=err;else close();}
+ o.querySelector('.cx').onclick=close;o.querySelector('.ok').onclick=go;
+ o.addEventListener('keydown',function(e){if(e.key==='Enter')go();else if(e.key==='Escape')close();});}
+function changePin(){
+ askPin('Change PIN',['Current PIN','New PIN (4 to 6 digits)','Confirm new PIN'],function(v){
+  if(!pinOk(v[0]))return 'Current PIN is incorrect.';
+  if(!/^\d{4,6}$/.test(v[1]))return 'New PIN must be 4 to 6 digits.';
+  if(v[1]!==v[2])return 'New PINs do not match.';
+  setPin(v[1]);alert('Your PIN has been changed.');return '';});}
+function openLanding(){
+ [].forEach.call(document.querySelectorAll('[data-m]'),function(el){if(S.m[el.dataset.m]!==undefined)el.value=S.m[el.dataset.m];el.classList.remove('err');});
+ $('lM').value=S.mo;$('lY').value=S.y;
+ var pm=pinMode(),has=!!getPin();
+ $('pinCreate').style.display=pm==='create'?'':'none';$('pinEnter').style.display=pm==='enter'?'':'none';
+ $('chg').style.display=has?'':'none';$('perr').textContent='';
+ ['pinNew','pinConf','pinEnterIn'].forEach(function(i){$(i).value='';$(i).classList.remove('err');});
+ $('landing').classList.add('show');}
+function pinErr(id,msg){var e=$(id);e.classList.add('err');e.focus();$('perr').textContent=msg;}
+function continueLanding(){
+ var req=[['sid','School ID'],['school','Name of School'],['sy','School Year'],['grade','Grade Level'],['section','Section'],['teacher','Name of Teacher'],['principal','Name of School Head']],miss=[];
+ req.forEach(function(r){if(!(S.m[r[0]]||'').trim())miss.push(r[1]);});
+ if(miss.length){req.forEach(function(r){var el=document.querySelector('#landing [data-m="'+r[0]+'"]');if(el&&!(S.m[r[0]]||'').trim())el.classList.add('err');});var f=document.querySelector('#landing .err');if(f)f.focus();alert('Please fill in: '+miss.join(', '));return;}
+ var pm=pinMode();
+ if(pm==='create'){var a=$('pinNew').value,b=$('pinConf').value;
+  if(!/^\d{4,6}$/.test(a)){pinErr('pinNew','PIN must be 4 to 6 digits.');return;}
+  if(a!==b){pinErr('pinConf','The two PINs do not match.');return;}
+  setPin(a);}
+ else if(pm==='enter'){if(!pinOk($('pinEnterIn').value)){pinErr('pinEnterIn','Incorrect PIN. Please try again.');return;}}
+ AUTH=true;save(1);$('landing').classList.remove('show');window.scrollTo(0,0);autoHelp();}
+var ACT='<div class="actions noprint"><button onclick="window.print()">Print</button><button onclick="closeReport()">Back to Form</button></div>';
+function showView(title){var r=$('report');var d=document.createElement('div');d.innerHTML=ACT;r.appendChild(d.firstChild);
+ $('repTitle').textContent=title;document.body.classList.add('rep');$('repbar').style.display='flex';window.scrollTo(0,0);}
+function saveMonth(){
+ var st=stats(),k=ym(),named=S.p.filter(function(p){return p.name.trim();});
+ if(!named.length){alert('Enter at least one learner before saving the month.');return;}
+ if(!confirm('Save the SF2 record for '+MONTHS[S.mo]+' '+S.y+' to the school-year record?'+(S.rec[k]?'\n\nThis month was saved before. It will be replaced with the current entries.':'')))return;
+ var per={};named.forEach(function(p){var q=st.per[p.id];per[p.id]={n:p.name.trim(),sx:p.sx,ab:q.ab,pr:q.pr};});
+ var T=st.sx.T;
+ S.rec[k]={y:S.y,mo:S.mo,nd:st.nd,per:per,sm:{en:T.en,le:T.le,rg:T.rg,ad:T.ad,pa:T.pa,c5:T.c5,dr:T.dr,to:T.to,ti:T.ti},at:new Date().toISOString()};
+ save();
+ alert(MONTHS[S.mo]+' '+S.y+' has been saved.\n\nTo start the next month, choose it in the "Report for the Month of" box. Use "School Year Record" to see every saved month.');}
+function delRec(k){askPin('Enter your PIN to remove the saved month',['PIN'],function(v){if(!pinOk(v[0]))return 'Incorrect PIN.';delete S.rec[k];save();if(Object.keys(S.rec).length)showRecord();else closeReport();return '';});}
+function showRecord(){
+ var ks=Object.keys(S.rec).sort();
+ if(!ks.length){alert('No month has been saved yet.\n\nAt the end of each month, click "Update (Save Month)" to add it to the school-year record.');return;}
+ var m=S.m,seen={},L=[];
+ ['M','F'].forEach(function(sx){S.p.forEach(function(p){if(p.sx===sx&&p.name.trim()){seen[p.id]=1;L.push({id:p.id,sx:sx,n:p.name.trim()});}});});
+ ks.forEach(function(k){for(var id in S.rec[k].per){if(!seen[id]){seen[id]=1;var q=S.rec[k].per[id];L.push({id:id,sx:q.sx,n:q.n});}}});
+ var nc=2+ks.length*2+2;
+ var h='<div class="sheet rec"><div class="head"><p class="title">School Year Attendance Record</p><p class="sub">Consolidated from School Form 2 (SF2), month by month</p></div>';
+ h+='<table class="info"><tr><td class="l">School ID</td><td>'+E(m.sid)+'</td><td class="l">School Year</td><td>'+E(m.sy)+'</td><td class="l">Grade Level / Section</td><td>'+E(m.grade)+' &ndash; '+E(m.section)+'</td></tr><tr><td class="l">Name of School</td><td colspan="5"><b>'+E(m.school)+'</b></td></tr></table>';
+ h+='<table class="mt rec"><thead><tr class="b c hd"><td rowspan="2" style="width:30px">No.</td><td rowspan="2" style="min-width:220px">NAME<br>(Last Name, First Name, Middle Name)</td>';
+ ks.forEach(function(k){var r=S.rec[k];h+='<td colspan="2">'+MONTHS[r.mo].slice(0,3)+' '+r.y+' <button class="x noprint" title="Remove this month" onclick="delRec(\''+k+'\')">&times;</button></td>';});
+ h+='<td colspan="2">TOTAL</td></tr><tr class="b c hd">'+ks.map(function(){return '<td>P</td><td>A</td>';}).join('')+'<td>P</td><td>A</td></tr></thead><tbody>';
+ ['M','F'].forEach(function(sx){var c=0;
+  h+='<tr class="tot"><td colspan="'+nc+'">'+(sx==='M'?'MALE':'FEMALE')+'</td></tr>';
+  L.filter(function(l){return l.sx===sx;}).forEach(function(l){var tp=0,ta=0;
+   h+='<tr><td class="c">'+(++c)+'</td><td>'+E(l.n)+'</td>';
+   ks.forEach(function(k){var q=S.rec[k].per[l.id];if(q){tp+=q.pr;ta+=q.ab;h+='<td class="c">'+f1(q.pr)+'</td><td class="c">'+f1(q.ab)+'</td>';}else h+='<td class="c">&ndash;</td><td class="c">&ndash;</td>';});
+   h+='<td class="c b">'+f1(tp)+'</td><td class="c b">'+f1(ta)+'</td></tr>';});});
+ var tn=0;h+='<tr class="tot"><td colspan="2" class="c">No. of Days of Classes</td>'+ks.map(function(k){tn+=S.rec[k].nd;return '<td colspan="2" class="c">'+S.rec[k].nd+'</td>';}).join('')+'<td colspan="2" class="c">'+tn+'</td></tr></tbody></table>';
+ h+='<p style="margin:3px 0 0;font-size:8pt;font-style:italic">P = number of days present; A = number of days absent (each half-day counts 0.5). A dash (&ndash;) means the learner was not on the saved record for that month.</p>';
+ h+='<p class="b" style="margin:12px 0 4px">Monthly Summary</p><table class="mt rec"><thead><tr class="b c hd"><td>Month</td><td>Days of Classes</td><td>Enrolment</td><td>Late Enrolment</td><td>Registered Learners (end of month)</td><td>Average Daily Attendance</td><td>% of Attendance</td><td>Absent 5 Consecutive Days</td><td>Dropped Out</td><td>Transferred Out</td><td>Transferred In</td></tr></thead><tbody>';
+ ks.forEach(function(k){var r=S.rec[k],x=r.sm;h+='<tr class="c"><td class="b">'+MONTHS[r.mo]+' '+r.y+'</td><td>'+r.nd+'</td><td>'+f1(x.en)+'</td><td>'+f1(x.le)+'</td><td>'+f1(x.rg)+'</td><td>'+f2(x.ad)+'</td><td>'+f2(x.pa)+'</td><td>'+f1(x.c5)+'</td><td>'+f1(x.dr)+'</td><td>'+f1(x.to)+'</td><td>'+f1(x.ti)+'</td></tr>';});
+ h+='</tbody></table><table style="width:100%;border:0;margin-top:16px"><tr><td style="border:0;width:50%" class="c">Prepared by:<br><br><b><u>'+E(m.teacher||'______________________')+'</u></b><br>(Signature of Adviser over Printed Name)</td><td style="border:0" class="c">Attested by:<br><br><b><u>'+E(m.principal||'______________________')+'</u></b><br>(Signature of School Head over Printed Name)</td></tr></table></div>';
+ $('report').innerHTML=h;showView('School year record \u2013 review, then print');}
+
+function fmtD(x){try{return new Date(x).toLocaleString();}catch(e){return '';}}
+function showUpd(){var e=document.getElementById('updInfo');if(e)e.textContent=S&&S.upd?('Last change: '+fmtD(S.upd)):'';}
+function dlFile(txt,name){var b=new Blob([txt],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(a.href);},800);}
+function exportData(){
+ var d=new Date(),stamp=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'_'+pad(d.getHours())+pad(d.getMinutes());
+ var o={app:'SF2',ver:1,saved:d.toISOString(),upd:S.upd||0,pin:getPin(),data:S,faces:JSON.parse(localStorage.getItem('sf2_faces')||'{}')};
+ var txt=JSON.stringify(o),name='SF2_Backup_'+String(S.m.section||'class').replace(/[^A-Za-z0-9]+/g,'_')+'_'+stamp+'.json',file=null;
+ try{file=new File([txt],name,{type:'application/json'});}catch(e){}
+ if(file&&/Android|iPhone|iPad/i.test(navigator.userAgent)&&navigator.canShare&&navigator.canShare({files:[file]})){
+  navigator.share({files:[file],title:'SF2 backup'}).catch(function(e){if(!e||e.name!=='AbortError')dlFile(txt,name);});return;}
+ dlFile(txt,name);}
+function importData(inp){
+ var f=inp.files[0];inp.value='';if(!f)return;
+ var r=new FileReader();
+ r.onload=function(){var o;
+  try{o=JSON.parse(r.result);}catch(e){alert('This file could not be read. Please choose an SF2 backup file (.json).');return;}
+  if(!o||o.app!=='SF2'||!o.data||!o.data.p){alert('This is not an SF2 backup file.');return;}
+  var inc=o.upd||0,cur=S.upd||0,msg='Load this backup?\n\nIt will REPLACE all data on this device.\n\nBackup last changed: '+(inc?fmtD(inc):'unknown')+'\nThis device last changed: '+(cur?fmtD(cur):'never');
+  if(cur>inc)msg='WARNING: this device has NEWER changes than the backup file.\n\n'+msg;
+  if(!confirm(msg))return;
+  try{localStorage.setItem(KEY,JSON.stringify(o.data));if(o.pin)localStorage.setItem(PK,o.pin);if(o.faces)localStorage.setItem('sf2_faces',JSON.stringify(o.faces));}catch(e){alert('Could not load the backup on this device.');return;}
+  location.reload();};
+ r.readAsText(f);}
+
+var HELP='<div class="hs c1">STEP 1 &mdash; First time only: set up</div><ol>'
++'<li>Open the file. <b>Android:</b> use Chrome. <b>iPhone/iPad:</b> use the Documents by Readdle app.</li>'
++'<li>The <b>School Form 2</b> page appears first. Fill in <b>every box</b>: School ID, Name of School, School Year, Month, Grade Level, Section, Teacher, and School Head.</li>'
++'<li>Create a <b>PIN</b> (4 to 6 numbers) and type it again to confirm.</li>'
++'<li>Tap <b>Continue to Form</b>.</li></ol>'
++'<div class="warn"><b>Write your PIN on paper.</b> It cannot be recovered if you forget it. You need it every time you open the file.</div>'
++'<div class="hs c2">STEP 2 &mdash; Add your pupils (once)</div><ol>'
++'<li>Under <b>MALE</b>, tap the name box and type: <b>Last Name, First Name, Middle Name</b>.</li>'
++'<li>Press <b>Enter</b> on the keyboard to get the next empty row, or tap <b>+ Add male learner</b>.</li>'
++'<li>Do the same for girls under <b>FEMALE</b>.</li>'
++'<li>Wrong name? Tap the name and retype it. To remove a pupil, tap the red <b>&times;</b> beside the name.</li></ol>'
++'<div class="tip">Names are typed once. They stay saved every day and every month.</div>'
++'<div class="hs c3">STEP 3 &mdash; Check attendance every day</div><ol>'
++'<li>Find the pupil\'s row and the <b>date column</b>. Each pupil has two rows: <b>AM</b> (morning) and <b>PM</b> (afternoon).</li>'
++'<li>Mark <b>only the absent ones</b>: tap the box and choose <b>&#10007;</b>. A <b>blank box means present</b>.</li>'
++'<li>Absent the whole day? Mark &#10007; in both AM and PM. Absent for half a day? Mark just one. Each half-day counts 0.5.</li>'
++'<li>Made a mistake? Tap the box again and choose the empty option.</li>'
++'<li><b>No class that day</b> (holiday, typhoon, suspension)? Tick the small <b>checkbox under the date</b>. The column turns grey and is not counted.</li></ol>'
++'<div class="tip">Totals for absent, present, and daily totals are computed for you. You do not need to count anything.</div>'
++'<div class="hs c4">STEP 4 &mdash; Pupils who transfer, drop out, or enroll late</div><ol>'
++'<li>In the pupil\'s <b>Remarks</b> box, choose: <b>Transferred Out</b>, <b>Transferred In</b>, <b>Late Enrollment</b>, or a <b>Dropped Out</b> reason.</li>'
++'<li>A <b>date</b> box appears. Choose the date it happened. Days that no longer apply to the pupil turn grey automatically.</li>'
++'<li>For transfers, type the <b>name of the school</b>. For &ldquo;Others&rdquo;, type the reason.</li></ol>'
++'<div class="hs c5">STEP 5 &mdash; End of the month</div><ol>'
++'<li>Tap <b>Update (Save Month)</b> and confirm. This keeps the month in your School Year Record. Saving again replaces that month.</li>'
++'<li>Tap <b>Generate Report</b> to see the finished form, then tap <b>Print</b>. To make a PDF, choose <b>Save as PDF</b> in the print window.</li>'
++'<li>To start the <b>next month</b>: tap <b>Edit School Details</b>, change <b>Report for the Month of</b>, then tap Continue to Form.</li>'
++'<li>Tap <b>School Year Record</b> any time to see all saved months together.</li></ol>'
++'<div class="tip">Always tap <b>Update (Save Month)</b> before changing to the next month.</div>'
++'<div class="hs c6">STEP 6 &mdash; Keep a copy on your laptop</div><ol>'
++'<li>On your <b>phone</b>, tap <b>Save Backup File</b>. Send the file to yourself (Messenger, Viber, Telegram, email, Google Drive, or Save to Files).</li>'
++'<li>On your <b>laptop</b>, open the SF2 file, tap <b>Load Backup File</b>, and choose the newest backup.</li>'
++'<li>Do this at least <b>once a week</b> and at the end of every month.</li></ol>'
++'<div class="warn"><b>Load Backup File replaces everything on that device.</b> Edit on one device at a time. The top bar shows <b>Last change</b> so you know which one is newest.</div>'
++'<div class="warn"><b>Clear All Data</b> deletes everything on that device. Clearing the browser\'s data or history can also erase your saved attendance. Keep your backups.</div>';
+function openHelp(){
+ if(document.getElementById('helpov'))return;
+ var o=document.createElement('div');o.id='helpov';o.className='helpov noprint';
+ o.innerHTML='<div class="helpbox"><div class="hh"><h2>&#10067; How to Use This App</h2><p>Simple steps for first-time users. Everything works without internet.</p></div><div class="hb">'+HELP+'</div><div class="hf"><button id="helpok">Got it</button></div></div>';
+ document.body.appendChild(o);
+ function close(){o.remove();document.removeEventListener('keydown',esc);}
+ function esc(e){if(e.key==='Escape')close();}
+ document.addEventListener('keydown',esc);
+ document.getElementById('helpok').onclick=close;
+ o.addEventListener('click',function(e){if(e.target===o)close();});}
+function autoHelp(){try{if(!localStorage.getItem('sf2_help_seen')){localStorage.setItem('sf2_help_seen','1');openHelp();}}catch(e){}}
+function closeReport(){document.body.classList.remove('rep');$('repbar').style.display='none';}
+
+(function init(){
+ load();fixRec();showUpd();
+ ['school','section','teacher','principal'].forEach(function(k){if(S.m[k])S.m[k]=String(S.m[k]).toUpperCase();});
+ var SYL=syList();
+ if(S.m.sy){var nz=String(S.m.sy).replace(/\s/g,''),fm=SYL.filter(function(x){return x.replace(/\s/g,'')===nz;})[0];S.m.sy=fm||S.m.sy;if(SYL.indexOf(S.m.sy)<0)SYL.unshift(S.m.sy);}
+ [].forEach.call(document.querySelectorAll('select[data-m="sy"]'),function(sel){sel.innerHTML='<option value="">Select school year</option>'+SYL.map(function(x){return '<option>'+x+'</option>';}).join('');});
+ var GR=['Kindergarten'];for(var g=1;g<=12;g++)GR.push('Grade '+g);
+ [].forEach.call(document.querySelectorAll('select[data-m="grade"]'),function(sel){sel.innerHTML='<option value="">Select grade level</option>'+GR.map(function(x){return '<option>'+x+'</option>';}).join('');});
+ if(S.m.grade&&GR.indexOf(S.m.grade)<0){var gm=GR.filter(function(x){return x.toLowerCase()===String(S.m.grade).trim().toLowerCase();});S.m.grade=gm[0]||'';}
+ var lm=$('lM'),ly=$('lY');
+ lm.innerHTML=MONTHS.map(function(n,i){return '<option value="'+i+'">'+n+'</option>';}).join('');
+ var yh='';for(var y=2024;y<=2035;y++)yh+='<option>'+y+'</option>';ly.innerHTML=yh;
+ lm.value=S.mo;ly.value=S.y;
+ lm.onchange=function(){S.mo=+lm.value;save();render();};
+ ly.onchange=function(){S.y=+ly.value;save();render();};
+ document.querySelectorAll('[data-m]').forEach(function(el){if(S.m[el.dataset.m]!==undefined)el.value=S.m[el.dataset.m];});
+ $('legend').innerHTML=legendHtml();
+ render();
+ openLanding();
+ $('landing').addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.tagName==='INPUT')continueLanding();});
+})();
+</script>
+<script src="face-api.js"></script><script src="facescan.js"></script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});</script>
+</body>
+</html>
